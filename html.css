@@ -1,0 +1,26 @@
+h1{
+    color: black;
+    padding: 20px;
+    padding-left: 0px;
+    padding-right: 0px;
+  transition: color 1s ease; /* Adds a smooth transition */
+}
+
+h1:hover {
+  color: goldenrod;
+
+  cursor: pointer; /* Changes the cursor to a pointer on hover */
+}
+
+h2 {
+    padding: 20px;
+    color: black;
+    transition: color 1s ease;
+}
+
+h2:hover {
+    color: greenyellow;
+
+    cursor: pointer;
+}
+
