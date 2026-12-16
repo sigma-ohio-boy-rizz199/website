@@ -3,20 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ملف إنجاز الكيمياء | معاذ عماد العمري - شعبة ٢٠٦</title>
+  <title>ملف إنجاز الكيمياء | معاذ عماد العمري — شعبة ٢٠٦</title>
   <style>
     :root {
-      --bg: #070b14;
-      --bg-card: #0e1626;
-      --bg-card-2: #131f35;
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --accent-2: #818cf8;
-      --success: #34d399;
-      --warn: #fbbf24;
-      --border: rgba(148, 163, 184, 0.16);
-      --glow: 0 0 30px rgba(56, 189, 248, 0.18);
+      --bg-dark: #050811;
+      --bg-panel: rgba(12, 20, 38, 0.85);
+      --bg-card: rgba(17, 29, 54, 0.88);
+      --bg-card-hover: rgba(24, 41, 76, 0.96);
+      --text-main: #f8fafc;
+      --text-dim: #94a3b8;
+      --cyan: #22d3ee;
+      --blue: #3b82f6;
+      --purple: #a855f7;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --border: rgba(56, 189, 248, 0.22);
+      --shadow-glow: 0 0 35px rgba(34, 211, 238, 0.16);
     }
 
     * {
@@ -25,447 +27,673 @@
       padding: 0;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       font-family: "Segoe UI", Tahoma, Arial, sans-serif;
-      background: radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.12), transparent 40%),
-                  radial-gradient(circle at 85% 20%, rgba(129, 140, 248, 0.12), transparent 45%),
-                  var(--bg);
-      color: var(--text);
-      line-height: 1.7;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.75;
       min-height: 100vh;
       overflow-x: hidden;
+      position: relative;
     }
 
-    .container {
-      max-width: 1120px;
+    #particles-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .wrapper {
+      position: relative;
+      z-index: 1;
+      max-width: 1180px;
       margin: 0 auto;
-      padding: 28px 20px 60px;
+      padding: 28px 20px 80px;
     }
 
-    header {
-      background: linear-gradient(135deg, rgba(14, 22, 38, 0.95), rgba(19, 31, 53, 0.92));
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 32px;
-      box-shadow: var(--glow);
+    /* Navbar */
+    .navbar {
+      position: sticky;
+      top: 14px;
+      z-index: 50;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 20px;
       margin-bottom: 28px;
-      animation: fadeUp 0.6s ease both;
+      border-radius: 18px;
+      background: rgba(8, 14, 28, 0.82);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
     }
 
-    .badge {
-      display: inline-block;
-      background: rgba(56, 189, 248, 0.14);
-      color: var(--accent);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      padding: 5px 14px;
+    .brand {
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--cyan);
+      letter-spacing: 0.3px;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-main);
+      font-size: 0.88rem;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid transparent;
+      transition: all 0.25s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--cyan);
+      border-color: rgba(34, 211, 238, 0.4);
+      background: rgba(34, 211, 238, 0.1);
+    }
+
+    /* Hero + 3D Atom */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 24px;
+      align-items: center;
+      background: linear-gradient(135deg, rgba(13, 23, 45, 0.92), rgba(20, 16, 46, 0.9));
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 36px;
+      box-shadow: var(--shadow-glow);
+      margin-bottom: 30px;
+    }
+
+    @media (max-width: 860px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
       border-radius: 999px;
       font-size: 0.85rem;
       font-weight: 700;
-      margin-bottom: 12px;
+      color: var(--cyan);
+      background: rgba(34, 211, 238, 0.12);
+      border: 1px solid rgba(34, 211, 238, 0.35);
+      margin-bottom: 14px;
     }
 
-    h1 {
-      font-size: clamp(1.7rem, 3.5vw, 2.5rem);
-      margin-bottom: 8px;
-      background: linear-gradient(90deg, #ffffff, var(--accent), var(--accent-2));
+    .hero h1 {
+      font-size: clamp(1.85rem, 4vw, 2.85rem);
+      line-height: 1.25;
+      margin-bottom: 12px;
+      background: linear-gradient(90deg, #ffffff, var(--cyan), var(--purple));
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
-    .subtitle {
-      color: var(--muted);
-      font-size: 1rem;
-      margin-bottom: 22px;
+    .hero p {
+      color: var(--text-dim);
+      font-size: 1.02rem;
+      margin-bottom: 24px;
     }
 
-    .stats {
+    .stats-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
       gap: 14px;
     }
 
-    .stat-card {
-      background: rgba(7, 11, 20, 0.65);
-      border: 1px solid var(--border);
+    .stat-box {
+      background: rgba(5, 8, 17, 0.65);
+      border: 1px solid rgba(148, 163, 184, 0.16);
       border-radius: 16px;
-      padding: 16px;
+      padding: 15px;
       transition: transform 0.25s ease, border-color 0.25s ease;
     }
 
-    .stat-card:hover {
+    .stat-box:hover {
       transform: translateY(-4px);
-      border-color: var(--accent);
+      border-color: var(--cyan);
     }
 
-    .stat-value {
-      font-size: 1.5rem;
+    .stat-num {
+      font-size: 1.55rem;
       font-weight: 800;
-      color: var(--accent);
+      color: var(--cyan);
     }
 
-    .stat-label {
-      color: var(--muted);
-      font-size: 0.88rem;
+    .stat-desc {
+      font-size: 0.85rem;
+      color: var(--text-dim);
     }
 
-    section {
-      background: var(--bg-card);
+    /* 3D Animated Atom */
+    .atom-stage {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 230px;
+      perspective: 900px;
+    }
+
+    .atom {
+      position: relative;
+      width: 170px;
+      height: 170px;
+      transform-style: preserve-3d;
+      animation: atomSpin 14s linear infinite;
+    }
+
+    .nucleus {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 28px;
+      height: 28px;
+      margin: -14px 0 0 -14px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #fff, var(--cyan), var(--purple));
+      box-shadow: 0 0 25px var(--cyan), 0 0 45px rgba(168, 85, 247, 0.6);
+    }
+
+    .orbit {
+      position: absolute;
+      inset: 0;
+      border: 2px solid rgba(34, 211, 238, 0.45);
+      border-radius: 50%;
+      transform-style: preserve-3d;
+    }
+
+    .orbit:nth-child(2) {
+      transform: rotateX(65deg) rotateY(20deg);
+      border-color: rgba(59, 130, 246, 0.55);
+    }
+
+    .orbit:nth-child(3) {
+      transform: rotateX(-65deg) rotateY(20deg);
+      border-color: rgba(168, 85, 247, 0.55);
+    }
+
+    .orbit:nth-child(4) {
+      transform: rotateY(75deg);
+    }
+
+    .electron {
+      position: absolute;
+      top: -6px;
+      left: 50%;
+      width: 12px;
+      height: 12px;
+      margin-left: -6px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 12px var(--cyan);
+      animation: electronOrbit 3.2s linear infinite;
+    }
+
+    @keyframes atomSpin {
+      from { transform: rotateX(18deg) rotateY(0deg); }
+      to { transform: rotateX(18deg) rotateY(360deg); }
+    }
+
+    @keyframes electronOrbit {
+      from { transform: rotate(0deg) translateY(85px) rotate(0deg); }
+      to { transform: rotate(360deg) translateY(85px) rotate(-360deg); }
+    }
+
+    /* Sections */
+    .section {
+      background: var(--bg-panel);
+      backdrop-filter: blur(12px);
       border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 26px;
-      margin-bottom: 24px;
-      animation: fadeUp 0.6s ease both;
+      border-radius: 24px;
+      padding: 28px;
+      margin-bottom: 26px;
+      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.35);
     }
 
-    h2 {
-      font-size: 1.35rem;
-      margin-bottom: 16px;
+    .section-title {
+      font-size: 1.4rem;
+      margin-bottom: 18px;
       display: flex;
       align-items: center;
       gap: 10px;
-      color: #e2e8f0;
+      color: #ffffff;
     }
 
-    .filters {
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(285px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      border-radius: 18px;
+      padding: 18px;
+      transition: all 0.25s ease;
+    }
+
+    .card:hover {
+      background: var(--bg-card-hover);
+      transform: translateY(-4px);
+      border-color: rgba(34, 211, 238, 0.5);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+    }
+
+    .card-title {
+      font-weight: 800;
+      color: var(--cyan);
+      font-size: 1.02rem;
+      margin-bottom: 8px;
+    }
+
+    .card-text {
+      color: #e2e8f0;
+      font-size: 0.93rem;
+    }
+
+    .chip {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 3px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: rgba(59, 130, 246, 0.18);
+      color: #93c5fd;
+      border: 1px solid rgba(59, 130, 246, 0.35);
+    }
+
+    .grade-tag {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 9px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.38);
+    }
+
+    /* Filter Buttons */
+    .filter-bar {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
-      margin-bottom: 18px;
+      margin-bottom: 20px;
     }
 
     .filter-btn {
-      background: var(--bg-card-2);
-      color: var(--text);
-      border: 1px solid var(--border);
       padding: 8px 16px;
       border-radius: 999px;
-      cursor: pointer;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      background: rgba(15, 23, 42, 0.8);
+      color: var(--text-main);
       font-size: 0.9rem;
+      cursor: pointer;
       transition: all 0.2s ease;
     }
 
     .filter-btn:hover,
     .filter-btn.active {
-      background: var(--accent);
-      color: #04101c;
-      border-color: var(--accent);
-      font-weight: 700;
+      background: linear-gradient(90deg, var(--cyan), var(--blue));
+      color: #04101f;
+      font-weight: 800;
+      border-color: transparent;
     }
 
-    .grid {
+    /* Attendance */
+    .att-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
     }
 
-    .card {
-      background: var(--bg-card-2);
-      border: 1px solid var(--border);
-      border-radius: 15px;
-      padding: 16px;
-      transition: transform 0.2s ease, border-color 0.2s ease;
+    .att-present {
+      border-right: 4px solid var(--emerald);
     }
 
-    .card:hover {
-      transform: translateY(-3px);
-      border-color: rgba(56, 189, 248, 0.45);
+    .att-absent {
+      border-right: 4px solid var(--amber);
     }
 
-    .student-name {
-      font-weight: 700;
-      color: var(--accent);
-      margin-bottom: 6px;
-      font-size: 1rem;
+    /* Equations & Section 204 */
+    .eq-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
     }
 
-    .topic {
-      color: var(--text);
+    .eq-box {
+      background: rgba(5, 8, 17, 0.72);
+      border: 1px solid rgba(34, 211, 238, 0.22);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-family: Consolas, monospace;
+      direction: ltr;
+      text-align: center;
+      color: #a5f3fc;
       font-size: 0.92rem;
     }
 
-    .tag {
-      display: inline-block;
-      margin-top: 10px;
-      font-size: 0.78rem;
-      padding: 3px 10px;
-      border-radius: 999px;
-      background: rgba(129, 140, 248, 0.15);
-      color: #c7d2fe;
-    }
-
-    .grade-badge {
-      display: inline-block;
-      background: rgba(52, 211, 153, 0.16);
-      color: var(--success);
-      border: 1px solid rgba(52, 211, 153, 0.35);
-      padding: 3px 10px;
-      border-radius: 8px;
-      font-weight: 700;
-      font-size: 0.85rem;
-      margin-bottom: 8px;
-    }
-
-    .cipher-box {
+    /* Cipher Tool */
+    .cipher-controls {
       display: flex;
       flex-wrap: wrap;
+      align-items: center;
       gap: 10px;
-      margin: 14px 0 18px;
+      margin: 16px 0;
     }
 
-    .digit-btn {
-      width: 48px;
-      height: 48px;
-      border-radius: 12px;
-      border: 1px solid rgba(56, 189, 248, 0.4);
-      background: var(--bg-card-2);
-      color: var(--accent);
-      font-size: 1.15rem;
+    .digit-key {
+      width: 50px;
+      height: 50px;
+      border-radius: 14px;
+      border: 1px solid rgba(34, 211, 238, 0.45);
+      background: rgba(15, 23, 42, 0.9);
+      color: var(--cyan);
+      font-size: 1.2rem;
       font-weight: 800;
       cursor: pointer;
       transition: all 0.2s ease;
     }
 
-    .digit-btn:hover,
-    .digit-btn.active {
-      background: var(--accent);
-      color: #05111e;
-      transform: scale(1.07);
+    .digit-key:hover,
+    .digit-key.active {
+      background: var(--cyan);
+      color: #04101f;
+      transform: translateY(-3px) scale(1.06);
+      box-shadow: 0 0 18px rgba(34, 211, 238, 0.55);
     }
 
-    .cipher-detail {
-      background: rgba(7, 11, 20, 0.7);
+    .action-btn {
+      padding: 10px 18px;
+      border-radius: 12px;
+      border: none;
+      background: linear-gradient(90deg, var(--purple), var(--blue));
+      color: #ffffff;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .action-btn:hover {
+      transform: translateY(-2px);
+      opacity: 0.95;
+    }
+
+    .cipher-panel {
+      background: rgba(5, 8, 17, 0.78);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px;
-      color: var(--text);
+      border-radius: 16px;
+      padding: 18px;
+      min-height: 76px;
     }
 
-    .attendance-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 14px;
+    /* Accordions for Concepts */
+    details.concept-item {
+      background: var(--bg-card);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 16px;
+      padding: 14px 18px;
+      margin-bottom: 12px;
+      transition: border-color 0.2s ease;
     }
 
-    .att-ok {
-      border-right: 4px solid var(--success);
+    details.concept-item[open] {
+      border-color: var(--cyan);
     }
 
-    .att-excuse {
-      border-right: 4px solid var(--warn);
+    details.concept-item summary {
+      cursor: pointer;
+      font-weight: 800;
+      color: var(--cyan);
+      list-style: none;
     }
 
-    @keyframes fadeUp {
-      from {
-        opacity: 0;
-        transform: translateY(14px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+    details.concept-item .concept-body {
+      margin-top: 10px;
+      color: #e2e8f0;
+      font-size: 0.94rem;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--text-dim);
+      font-size: 0.88rem;
+      padding-top: 12px;
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <span class="badge">الكيمياء ٢-١ • نظام المسارات • شعبة ٢٠٦</span>
-      <h1>ملف إنجاز الكيمياء — معاذ عماد العمري</h1>
-      <p class="subtitle">سجل التدريس، التقييمات والاختبارات، سجل الحضور والمواظبة، والمفاهيم الكيميائية.</p>
+  <canvas id="particles-canvas"></canvas>
 
-      <div class="stats">
-        <div class="stat-card">
-          <div class="stat-value">18+</div>
-          <div class="stat-label">عدد الطلاب المشروح لهم</div>
+  <div class="wrapper">
+    <nav class="navbar">
+      <div class="brand">⚗️ ملف إنجاز الكيمياء — شعبة ٢٠٦</div>
+      <div class="nav-links">
+        <a href="#attendance">الحضور</a>
+        <a href="#tutoring">تدريس الأقران</a>
+        <a href="#grades">الاختبارات والدرجات</a>
+        <a href="#cipher">شفرة الجدول الدوري</a>
+        <a href="#concepts">المفاهيم</a>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <div>
+        <div class="pill">الكيمياء ٢-١ • نظام المسارات • شعبة ٢٠٦</div>
+        <h1>معاذ عماد العمري</h1>
+        <p>ملف إنجاز تفاعلي يوثق سجل تدريس الزملاء، الاختبارات والدرجات، الحضور والمواظبة، وحل المسائل والمفاهيم الكيميائية.</p>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-num" data-target="18">18+</div>
+            <div class="stat-desc">طلاب تم تدريسهم وشرح لهم</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">A+ (5+)</div>
+            <div class="stat-desc">حصل على A+ 5 مرات أو أكثر</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">10 / 10</div>
+            <div class="stat-desc">أعلى الدرجات الموثقة</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">0567159593</div>
+            <div class="stat-desc">الشفرة الرقمية للجدول الدوري</div>
+          </div>
         </div>
-        <div class="stat-card">
-          <div class="stat-value">A+ (5+)</div>
-          <div class="stat-label">حصل على A+ 5 مرات أو أكثر</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-value">10 / 10</div>
-          <div class="stat-label">أعلى الدرجات الموثقة</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-value">0567159593</div>
-          <div class="stat-label">شفرة الجدول الدوري التفاعلية</div>
+      </div>
+
+      <div class="atom-stage" aria-hidden="true">
+        <div class="atom">
+          <div class="nucleus"></div>
+          <div class="orbit"><span class="electron"></span></div>
+          <div class="orbit"><span class="electron"></span></div>
+          <div class="orbit"><span class="electron"></span></div>
+          <div class="orbit"></div>
         </div>
       </div>
     </header>
 
-    <section>
-      <h2>📌 سجل الحضور والمواظبة</h2>
-      <div class="attendance-grid">
-        <div class="card att-ok">
-          <div class="student-name">يوم الثلاثاء — حضور عن بُعد</div>
-          <p class="topic">حضرت الحصة عن بُعد ليوم الثلاثاء وتابعت الشرح والأنشطة المقررة.</p>
+    <!-- Attendance -->
+    <section id="attendance" class="section">
+      <h2 class="section-title">📌 سجل الحضور والمواظبة</h2>
+      <div class="att-grid">
+        <div class="card att-present">
+          <div class="card-title">يوم الثلاثاء — حضور عن بُعد</div>
+          <p class="card-text">حضرت الحصة عن بُعد ليوم الثلاثاء وتابعت الشرح والأنشطة العلمية المقررة.</p>
+          <span class="chip">حضور عن بُعد</span>
         </div>
-        <div class="card att-excuse">
-          <div class="student-name">يوم الاثنين — تعذر الحضور</div>
-          <p class="topic">لم أستطع الحضور ليوم الاثنين بسبب مشاكل في اتصال الإنترنت.</p>
-        </div>
-      </div>
-    </section>
-
-    <section>
-      <h2>👨‍🔬 سجل تدريس الزملاء</h2>
-      <div class="filters" id="filterBar">
-        <button class="filter-btn active" data-filter="all">الكل</button>
-        <button class="filter-btn" data-filter="balance">وزن المعادلات</button>
-        <button class="filter-btn" data-filter="percent">نسبة العنصر</button>
-        <button class="filter-btn" data-filter="dalton">نظرية دالتون والضغط</button>
-        <button class="filter-btn" data-filter="nomenclature">التسمية والتسميع</button>
-      </div>
-      <div class="grid" id="tutorGrid"></div>
-    </section>
-
-    <section>
-      <h2>📝 الاختبارات والتقييمات</h2>
-      <div class="grid">
-        <div class="card">
-          <span class="grade-badge">A+ (5 مرات أو أكثر)</span>
-          <div class="student-name">سجل التميز المستمر</div>
-          <p class="topic">حصل على A+ 5 مرات أو أكثر في الاختبارات والأنشطة الكيميائية.</p>
-        </div>
-        <div class="card">
-          <span class="grade-badge">A+</span>
-          <div class="student-name">سؤال نظرية دالتون للضغوط الجزئية</div>
-          <p class="topic">أجبت على سؤال عن نظرية دالتون للضغوط الجزئية وحصلت على A+.</p>
-        </div>
-        <div class="card">
-          <span class="grade-badge">10 / 10</span>
-          <div class="student-name">اختبار الكيمياء</div>
-          <p class="topic">الدرجة الكاملة في الاختبار الموثق.</p>
-        </div>
-        <div class="card">
-          <span class="grade-badge">0.5 / 1</span>
-          <div class="student-name">تقييم مشترك مع عمار ياسر</div>
-          <p class="topic">سؤال مشترك تم حله وتسجيل الدرجة 0.5 من 1.</p>
-        </div>
-        <div class="card">
-          <span class="grade-badge">+B</span>
-          <div class="student-name">سؤال تفاعل الصوديوم مع ثالث أكسيد الحديد</div>
-          <p class="topic">يتفاعل الصوديوم مع ثالث أكسيد الحديد الثاني لإنتاج أكسيد الصوديوم الثاني والحديد.</p>
-        </div>
-        <div class="card">
-          <span class="grade-badge">+A</span>
-          <div class="student-name">معادلات الاحتراق والتفاعل</div>
-          <p class="topic">ZnO + HCl → ZnCl₂ + H₂O و C₄H₁₀ + O₂ → CO₂ + H₂O.</p>
-        </div>
-        <div class="card">
-          <span class="grade-badge">+A</span>
-          <div class="student-name">تفاعل الصوديوم مع الماء</div>
-          <p class="topic">Na + H₂O → NaOH + H₂.</p>
+        <div class="card att-absent">
+          <div class="card-title">يوم الاثنين — تعذر الحضور</div>
+          <p class="card-text">لم أستطع الحضور ليوم الاثنين بسبب مشاكل في اتصال الإنترنت.</p>
+          <span class="chip">عذر تقني — الإنترنت</span>
         </div>
       </div>
     </section>
 
-    <section>
-      <h2>🔢 أداة فك شفرة الجدول الدوري (0567159593)</h2>
-      <p class="topic">اضغط على أي رقم في الشفرة لعرض العنصر الكيميائي المقابل له:</p>
-      <div class="cipher-box" id="cipherDigits"></div>
-      <div class="cipher-detail" id="cipherOutput">اختر رقماً من الأعلى لبدء استعراض العناصر.</div>
+    <!-- Peer Tutoring -->
+    <section id="tutoring" class="section">
+      <h2 class="section-title">👨‍🔬 سجل تدريس الزملاء وحل المسائل</h2>
+      <div class="filter-bar" id="tutorFilters">
+        <button class="filter-btn active" data-cat="all">الكل</button>
+        <button class="filter-btn" data-cat="dalton">نظرية دالتون والضغط</button>
+        <button class="filter-btn" data-cat="balance">وزن المعادلات</button>
+        <button class="filter-btn" data-cat="percent">نسبة العنصر</button>
+        <button class="filter-btn" data-cat="nomenclature">التسمية والتسميع</button>
+      </div>
+      <div class="cards-grid" id="tutorCards"></div>
+
+      <div class="card" style="margin-top: 18px;">
+        <div class="card-title">🧪 أمثلة ومعادلات كيميائية موثقة في الشرح والحل</div>
+        <p class="card-text">تشمل وزن المعادلات الكيميائية، تطبيق قانون حفظ الكتلة، وحسابات التفاعلات:</p>
+        <div class="eq-list">
+          <div class="eq-box">C + O₂ → CO₂</div>
+          <div class="eq-box">2H₂ + O₂ → 2H₂O</div>
+          <div class="eq-box">4Fe + 3O₂ → 2Fe₂O₃</div>
+          <div class="eq-box">ZnO + 2HCl → ZnCl₂ + H₂O</div>
+          <div class="eq-box">2C₄H₁₀ + 13O₂ → 8CO₂ + 10H₂O</div>
+          <div class="eq-box">2Na + 2H₂O → 2NaOH + H₂</div>
+        </div>
+      </div>
     </section>
+
+    <!-- Grades & Assessments -->
+    <section id="grades" class="section">
+      <h2 class="section-title">🏆 الاختبارات والتقييمات</h2>
+      <div class="cards-grid">
+        <div class="card">
+          <span class="grade-tag">حصل على A+ 5 مرات أو أكثر</span>
+          <div class="card-title">سجل التفوق المتكرر</div>
+          <p class="card-text">حصل على A+ 5 مرات أو أكثر في الاختبارات والأنشطة والمشاركات الكيميائية.</p>
+        </div>
+        <div class="card">
+          <span class="grade-tag">A+</span>
+          <div class="card-title">سؤال نظرية دالتون للضغوط الجزئية</div>
+          <p class="card-text">إجابة متقنة على سؤال نظرية دالتون للضغوط الجزئية وحساب الضغوط.</p>
+        </div>
+        <div class="card">
+          <span class="grade-tag">10 / 10</span>
+          <div class="card-title">اختبار الكيمياء</div>
+          <p class="card-text">تحقيق الدرجة الكاملة في الاختبار الموثق.</p>
+        </div>
+        <div class="card">
+          <span class="grade-tag">0.5 / 1</span>
+          <div class="card-title">تقييم مشترك مع عمار ياسر</div>
+          <p class="card-text">مشاركة وحل السؤال المشترك وتسجيل الدرجة (0.5 من 1).</p>
+        </div>
+        <div class="card">
+          <span class="grade-tag">+B</span>
+          <div class="card-title">تفاعل الصوديوم مع ثالث أكسيد الحديد</div>
+          <p class="card-text">توضيح نواتج التفاعل الكيميائي وتفسير التحول الكيميائي.</p>
+        </div>
+        <div class="card">
+          <span class="grade-tag">+A</span>
+          <div class="card-title">معادلات التفاعل والاحتراق</div>
+          <p class="card-text">إتقان وزن وكتابة معادلات التفاعل والاحتراق بدقة.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Periodic Cipher -->
+    <section id="cipher" class="section">
+      <h2 class="section-title">🔢 أداة فك شفرة الجدول الدوري (0567159593)</h2>
+      <p class="card-text">اضغط على أي خانة رقمية لاستعراض العنصر الكيميائي المرتبط بها، أو استخدم زر التشغيل التلقائي:</p>
+      <div class="cipher-controls">
+        <div id="cipherKeys" style="display:flex; flex-wrap:wrap; gap:8px;"></div>
+        <button class="action-btn" id="autoDecodeBtn" type="button">▶ تشغيل فك التشفير التلقائي</button>
+      </div>
+      <div class="cipher-panel" id="cipherResult">
+        اختر رقماً من الشفرة أو اضغط على زر التشغيل التلقائي لعرض التفاصيل.
+      </div>
+    </section>
+
+    <!-- Concepts -->
+    <section id="concepts" class="section">
+      <h2 class="section-title">📚 المفاهيم الكيميائية الأساسية</h2>
+      <details class="concept-item" open>
+        <summary>قانون دالتون للضغوط الجزئية وكيفية إيجاد الضغط</summary>
+        <div class="concept-body">
+          ينص قانون دالتون للضغوط الجزئية على أن الضغط الكلي لخليط من الغازات يساوي مجموع الضغوط الجزئية للغازات المكوّنة له:
+          <strong>P<sub>total</sub> = P<sub>1</sub> + P<sub>2</sub> + P<sub>3</sub> + ...</strong>، ويمكن إيجاد الضغط الجزئي لأي غاز بمعرفة كسره المولي أو ضغطه عند ثبوت الحجم ودرجة الحرارة.
+        </div>
+      </details>
+      <details class="concept-item">
+        <summary>وزن المعادلات الكيميائية وقانون حفظ الكتلة</summary>
+        <div class="concept-body">
+          المادة لا تفنى ولا تُستحدث في التفاعلات الكيميائية الاعتيادية، ولذلك يجب أن يتساوى عدد ذرات كل عنصر في المتفاعلات مع عددها في النواتج عبر تعديل المعاملات فقط دون تغيير الصيغ الكيميائية.
+        </div>
+      </details>
+      <details class="concept-item">
+        <summary>نسبة العنصر في المركب والتحليل المئوي</summary>
+        <div class="concept-body">
+          تُحسب النسبة المئوية بالكتلة لعنصر في مركب بقسمة كتلة ذلك العنصر في مول واحد من المركب على الكتلة المولية للمركب ثم الضرب في 100%.
+        </div>
+      </details>
+      <details class="concept-item">
+        <summary>تسمية المركبات الكيميائية، الأيونات، وأعداد التأكسد</summary>
+        <div class="concept-body">
+          تعتمد تسمية المركبات الأيونية والتساهمية والمجموعات الذرية على قواعد التسمية الكيميائية وأعداد التأكسد وحالات الأيونات الموجبة والسالبة.
+        </div>
+      </details>
+    </section>
+
+    <footer>
+      ملف إنجاز الكيمياء — معاذ عماد العمري • شعبة ٢٠٦ • الكيمياء ٢-١
+    </footer>
   </div>
 
   <script>
-    const tutoringRecords = [
-      {
-        students: "تركي الرويثي، نواف المطيري، بسام الغانمي، الحسين حافظ",
-        topic: "شرح نظرية دالتون للضغوط الجزئية وكيفية إيجاد الضغط.",
-        cat: "dalton",
-        tag: "نظرية دالتون والضغط"
-      },
-      {
-        students: "تركي الرويثي، ماهر مناور، إبراهيم",
-        topic: "شرح كيفية إيجاد الضغط وحل مسائل الضغط الجزئي والكلي.",
-        cat: "dalton",
-        tag: "كيفية إيجاد الضغط"
-      },
-      {
-        students: "تركي علي، يوسف أمين، محمد باحيشوان، بسام الغانمي، محمد جاسم، زياد حكمي",
-        topic: "شرح وتطبيق كيفية وزن المعادلات الكيميائية خطوة بخطوة.",
-        cat: "balance",
-        tag: "وزن المعادلات"
-      },
-      {
-        students: "طالب من شعبة (204)",
-        topic: "وزن المعادلات الكيميائية (ومنها C + O₂ و Fe + O₂).",
-        cat: "balance",
-        tag: "وزن المعادلات"
-      },
-      {
-        students: "تركي بدر، عمار ياسر، حسن ريان، ماهر مناور",
-        topic: "شرح خطوات إيجاد نسبة العنصر في المركب الكيميائي والتحليل المئوي.",
-        cat: "percent",
-        tag: "نسبة العنصر"
-      },
-      {
-        students: "محمد شاهين وزملاؤه",
-        topic: "تسمية المركبات الكيميائية، الأيونات، أعداد التأكسد، والتسميع الشفهي.",
-        cat: "nomenclature",
-        tag: "التسمية والتسميع"
-      }
-    ];
+    // Animated Background Particles
+    const canvas = document.getElementById("particles-canvas");
+    const ctx = canvas.getContext("2d");
+    let particles = [];
 
-    const grid = document.getElementById("tutorGrid");
-    const filterBar = document.getElementById("filterBar");
-
-    function renderCards(filter) {
-      grid.innerHTML = "";
-      const items = filter === "all"
-        ? tutoringRecords
-        : tutoringRecords.filter(r => r.cat === filter);
-
-      items.forEach(item => {
-        const div = document.createElement("div");
-        div.className = "card";
-        div.innerHTML = `
-          <div class="student-name">${item.students}</div>
-          <p class="topic">${item.topic}</p>
-          <span class="tag">${item.tag}</span>
-        `;
-        grid.appendChild(div);
-      });
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
     }
 
-    filterBar.addEventListener("click", (e) => {
-      if (!e.target.classList.contains("filter-btn")) return;
-      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
-      e.target.classList.add("active");
-      renderCards(e.target.dataset.filter);
-    });
+    function initParticles() {
+      particles = [];
+      const count = Math.min(75, Math.floor((canvas.width * canvas.height) / 19000));
+      for (let i = 0; i < count; i++) {
+        particles.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          vx: (Math.random() - 0.5) * 0.6,
+          vy: (Math.random() - 0.5) * 0.6,
+          r: Math.random() * 2.2 + 1
+        });
+      }
+    }
 
-    renderCards("all");
-
-    const cipherCode = "0567159593";
-    const elementsMap = {
-      "0": { symbol: "—", name: "صفر (نقطة البداية)", info: "الرقم 0 في بداية الشفرة." },
-      "1": { symbol: "H", name: "الهيدروجين (Hydrogen)", info: "العدد الذري 1 — أخف العناصر وأكثرها وفرة في الكون." },
-      "2": { symbol: "He", name: "الهيليوم (Helium)", info: "العدد الذري 2 — غاز نبيل." },
-      "3": { symbol: "Li", name: "الليثيوم (Lithium)", info: "العدد الذري 3 — فلز قلوي." },
-      "5": { symbol: "B", name: "البورون (Boron)", info: "العدد الذري 5 — شبه فلز." },
-      "6": { symbol: "C", name: "الكربون (Carbon)", info: "العدد الذري 6 — أساس المركبات العضوية." },
-      "7": { symbol: "N", name: "النيتروجين (Nitrogen)", info: "العدد الذري 7 — يشكل النسبة الكبرى من الهواء الجوي." },
-      "9": { symbol: "F", name: "الفلور (Fluorine)", info: "العدد الذري 9 — أعلى العناصر كهروسالبية." }
-    };
-
-    const cipherDigits = document.getElementById("cipherDigits");
-    const cipherOutput = document.getElementById("cipherOutput");
-
-    cipherCode.split("").forEach((digit, idx) => {
-      const btn = document.createElement("button");
-      btn.className = "digit-btn";
-      btn.textContent = digit;
-      btn.title = `الخانة ${idx + 1}: ${digit}`;
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".digit-btn").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        const el = elementsMap[digit];
-        cipherOutput.innerHTML = `<strong>الرقم (${digit}) — الخانة ${idx + 1}:</strong> ${el.name} (${el.symbol}) — ${el.info}`;
-      });
-      cipherDigits.appendChild(btn);
-    });
-  </script>
-</body>
-</html>
+    function animateParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (let i =
